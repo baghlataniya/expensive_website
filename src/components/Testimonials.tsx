@@ -8,7 +8,7 @@ const testimonials = [
     role: "Marketing Manager",
     avatar: "SC",
     rating: 5,
-    text: "TrackWise completely transformed how I manage my finances. The AI insights are incredibly accurate and have helped me save over $500 monthly!",
+    text: "ExpenseWise completely transformed how I manage my finances. The insights are incredibly helpful and have helped me save over $500 monthly!",
   },
   {
     name: "Marcus Johnson",
@@ -22,7 +22,7 @@ const testimonials = [
     role: "Freelance Designer",
     avatar: "ER",
     rating: 5,
-    text: "Managing irregular income as a freelancer was always stressful. TrackWise's projections and analytics give me peace of mind like never before.",
+    text: "Managing irregular income as a freelancer was always stressful. ExpenseWise's projections and analytics give me peace of mind like never before.",
   },
   {
     name: "David Park",
@@ -87,7 +87,7 @@ const Testimonials = () => {
             <span className="gradient-text">thousands</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            See what our users have to say about their experience with TrackWise.
+            See what our users have to say about their experience with ExpenseWise.
           </p>
         </motion.div>
 

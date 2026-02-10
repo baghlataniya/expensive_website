@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 // Floating Particle Component
 const Particle = ({ delay }: { delay: number }) => {
@@ -33,6 +34,7 @@ const Particle = ({ delay }: { delay: number }) => {
 
 const CTA = () => {
   const ref = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [particles, setParticles] = useState<number[]>([]);
 
@@ -106,9 +108,10 @@ const CTA = () => {
                   className="group relative px-10 py-5 rounded-2xl bg-white text-primary font-bold text-lg shadow-2xl overflow-hidden"
                   whileHover={{ scale: 1.02, boxShadow: "0 20px 40px rgba(0,0,0,0.2)" }}
                   whileTap={{ scale: 0.98 }}
+                  onClick={() => navigate("/login")}
                 >
                   <span className="relative z-10 flex items-center justify-center gap-2">
-                    Start Free Trial
+                    Get Started
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </span>
                   <motion.div

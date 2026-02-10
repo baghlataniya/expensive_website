@@ -35,7 +35,7 @@ const Footer = () => {
               <div className="w-10 h-10 rounded-xl gradient-btn flex items-center justify-center shadow-lg">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
-              <span className="font-bold text-xl gradient-text">TrackWise</span>
+              <span className="font-bold text-xl gradient-text">ExpenseWise</span>
             </motion.a>
             <p className="text-muted-foreground mb-6 max-w-xs leading-relaxed">
               The smartest way to track expenses and take control of your
@@ -112,7 +112,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            © 2024 TrackWise. All rights reserved.
+            © 2024 ExpenseWise. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <a

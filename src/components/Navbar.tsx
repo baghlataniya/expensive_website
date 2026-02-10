@@ -1,12 +1,13 @@
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, X, Sparkles } from "lucide-react";
 import { useState } from "react";
+import { useNavigate, NavLink } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
-import { NavLink } from "react-router-dom";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const navigate = useNavigate();
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -75,19 +76,19 @@ const Navbar = () => {
               className="px-5 py-2.5 font-medium text-foreground hover:text-primary transition-colors"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
+              onClick={() => navigate("/login")}
             >
               Login
             </motion.button>
 
-            <NavLink to="/dashboard">
-              <motion.div
-                className="gradient-btn px-6 py-2.5 rounded-xl text-white font-semibold shadow-lg glow-primary cursor-pointer"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <span className="relative z-10">Get Started</span>
-              </motion.div>
-            </NavLink>
+            <motion.div
+              className="gradient-btn px-6 py-2.5 rounded-xl text-white font-semibold shadow-lg glow-primary cursor-pointer"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => navigate("/login")}
+            >
+              <span className="relative z-10">Get Started</span>
+            </motion.div>
           </div>
 
           {/* Mobile Menu Button */}
@@ -125,15 +126,25 @@ const Navbar = () => {
               </motion.a>
             ))}
             <div className="flex flex-col gap-2 pt-4">
-              <button className="w-full py-3 font-medium text-foreground glass-card">
+              <button 
+                className="w-full py-3 font-medium text-foreground glass-card"
+                onClick={() => {
+                  navigate("/login");
+                  setIsOpen(false);
+                }}
+              >
                 Login
               </button>
 
-              <NavLink to="/dashboard" onClick={() => setIsOpen(false)}>
-                <div className="w-full py-3 font-semibold text-white gradient-btn rounded-xl text-center">
-                  Get Started
-                </div>
-              </NavLink>
+              <div 
+                className="w-full py-3 font-semibold text-white gradient-btn rounded-xl text-center cursor-pointer"
+                onClick={() => {
+                  navigate("/login");
+                  setIsOpen(false);
+                }}
+              >
+                Get Started
+              </div>
             </div>
           </div>
         </motion.div>

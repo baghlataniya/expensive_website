@@ -45,7 +45,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [budgets, setBudgets] = useState<BudgetCategory[]>(() => {
     const saved = loadFromStorage<BudgetCategory[]>("ew_budgets", DEFAULT_BUDGETS);
 
-    // 🔒 Enforce Bills ≥ 30% on load
+    // Enforce Bills ≥ 30% on load
     const total = saved.reduce((sum, b) => sum + b.limit, 0);
     const bills = saved.find((b) => b.category.toLowerCase() === "bills");
     const others = saved.filter((b) => b.category.toLowerCase() !== "bills");

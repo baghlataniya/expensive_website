@@ -42,8 +42,8 @@ const benefits = [
   },
   {
     icon: Sparkles,
-    title: "AI Powered",
-    description: "Smart insights & predictions",
+    title: "Advanced Analytics",
+    description: "Detailed insights & reports",
     size: "lg",
   },
 ];
@@ -67,7 +67,7 @@ const Benefits = () => {
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
             Why users{" "}
-            <span className="gradient-text">love TrackWise</span>
+            <span className="gradient-text">love ExpenseWise</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Built for people who value their time and want to make smarter

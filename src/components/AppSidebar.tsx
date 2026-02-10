@@ -14,6 +14,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { AddTransactionModal } from "@/components/AddTransactionModal";
+import { useAuth } from "@/contexts/AuthContext";
 
 const navItems = [
   { title: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
@@ -25,10 +26,12 @@ const navItems = [
 
 export function AppSidebar() {
   const navigate = useNavigate();
+  const { logout } = useAuth();
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLogout = () => {
+    logout();
     navigate("/");
   };
 
@@ -37,7 +40,7 @@ export function AppSidebar() {
       {/* Brand */}
       <div className="mb-8 px-2">
         <h1 className="text-2xl font-bold text-white tracking-tight">
-          💰 ExpenseWise
+          ExpenseWise
         </h1>
       </div>
 

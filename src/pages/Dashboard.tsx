@@ -1,20 +1,23 @@
 import { useMemo } from "react";
-import { Wallet, TrendingUp, TrendingDown, Hash } from "lucide-react";
+import { Wallet, TrendingUp, TrendingDown, Hash, Home } from "lucide-react";
 import { format, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart,
   PieChart, Pie, Cell, Legend,
 } from "recharts";
 import { useAppContext } from "@/contexts/AppContext";
 import { useCurrency } from "@/hooks/useCurrency";
 import { SummaryCard } from "@/components/SummaryCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 
 const PIE_COLORS = ["#3b82f6", "#14b8a6", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#06b6d4", "#84cc16"];
 
 export default function DashboardPage() {
   const { transactions } = useAppContext();
   const { formatAmount } = useCurrency();
+  const navigate = useNavigate();
 
   const now = new Date();
   const monthStart = startOfMonth(now);
@@ -61,9 +64,19 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-3xl font-bold text-foreground">Dashboard</h2>
-        <p className="text-muted-foreground">Overview of your finances</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-3xl font-bold text-foreground">Dashboard</h2>
+          <p className="text-muted-foreground">Overview of your finances</p>
+        </div>
+        <Button
+          variant="outline"
+          onClick={() => navigate("/")}
+          className="flex items-center gap-2"
+        >
+          <Home className="w-4 h-4" />
+          Home
+        </Button>
       </div>
 
       {/* Summary Cards */}
@@ -76,27 +89,67 @@ export default function DashboardPage() {
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border border-border">
-          <CardHeader>
-            <CardTitle className="text-lg">Income vs Expenses</CardTitle>
+        <Card className="border border-border rounded-2xl overflow-hidden">
+          <CardHeader className="pb-4">
+            <CardTitle className="text-lg font-semibold">Income vs Expenses</CardTitle>
           </CardHeader>
-          <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={lineChartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+          <CardContent className="pt-0">
+            <ResponsiveContainer width="100%" height={320}>
+              <AreaChart data={lineChartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="incomeGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                  </linearGradient>
+                  <linearGradient id="expenseGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#ef4444" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="#ef4444" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
+                <XAxis 
+                  dataKey="name" 
+                  stroke="hsl(var(--muted-foreground))" 
+                  fontSize={12}
+                  tickLine={false}
+                />
+                <YAxis 
+                  stroke="hsl(var(--muted-foreground))" 
+                  fontSize={12}
+                  tickLine={false}
+                  axisLine={false}
+                />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: "hsl(var(--popover))",
                     border: "1px solid hsl(var(--border))",
-                    borderRadius: "8px",
+                    borderRadius: "12px",
                     color: "hsl(var(--foreground))",
+                    padding: "12px",
+                    boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
                   }}
+                  labelStyle={{ fontWeight: 600, marginBottom: "4px" }}
+                  itemStyle={{ padding: "2px 0" }}
                 />
-                <Line type="monotone" dataKey="income" stroke="#10b981" strokeWidth={2} dot={{ r: 4 }} />
-                <Line type="monotone" dataKey="expenses" stroke="#ef4444" strokeWidth={2} dot={{ r: 4 }} />
-              </LineChart>
+                <Area
+                  type="monotone"
+                  dataKey="income"
+                  stroke="#10b981"
+                  strokeWidth={3}
+                  fill="url(#incomeGradient)"
+                  dot={{ r: 4, fill: "#10b981", strokeWidth: 2, stroke: "#fff" }}
+                  activeDot={{ r: 6, fill: "#10b981", strokeWidth: 2, stroke: "#fff" }}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="expenses"
+                  stroke="#ef4444"
+                  strokeWidth={3}
+                  fill="url(#expenseGradient)"
+                  dot={{ r: 4, fill: "#ef4444", strokeWidth: 2, stroke: "#fff" }}
+                  activeDot={{ r: 6, fill: "#ef4444", strokeWidth: 2, stroke: "#fff" }}
+                />
+              </AreaChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
