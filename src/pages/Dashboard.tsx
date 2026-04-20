@@ -11,6 +11,7 @@ import { SummaryCard } from "@/components/SummaryCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const PIE_COLORS = ["#3b82f6", "#14b8a6", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#06b6d4", "#84cc16"];
 
@@ -69,52 +70,88 @@ export default function DashboardPage() {
           <h2 className="text-3xl font-bold text-foreground">Dashboard</h2>
           <p className="text-muted-foreground">Overview of your finances</p>
         </div>
-        <Button
-          variant="outline"
-          onClick={() => navigate("/")}
-          className="flex items-center gap-2"
-        >
-          <Home className="w-4 h-4" />
-          Home
-        </Button>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <Button
+            variant="outline"
+            onClick={() => navigate("/")}
+            className="flex items-center gap-2"
+          >
+            <Home className="w-4 h-4" />
+            Home
+          </Button>
+        </div>
       </div>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <SummaryCard title="Total Balance" value={formatAmount(stats.balance)} icon={Wallet} iconBg="bg-blue-100" iconColor="text-blue-600" />
-        <SummaryCard title="Monthly Income" value={formatAmount(stats.monthlyIncome)} icon={TrendingUp} iconBg="bg-emerald-100" iconColor="text-emerald-600" />
-        <SummaryCard title="Monthly Expenses" value={formatAmount(stats.monthlyExpense)} icon={TrendingDown} iconBg="bg-red-100" iconColor="text-red-600" />
-        <SummaryCard title="Transactions" value={stats.count.toString()} icon={Hash} iconBg="bg-purple-100" iconColor="text-purple-600" />
+        <SummaryCard 
+          title="Total Balance" 
+          value={formatAmount(stats.balance)} 
+          icon={Wallet} 
+          iconBg="bg-primary/20" 
+          iconColor="text-primary"
+          className="hover:scale-105 transition-all duration-300 cursor-pointer hover:shadow-lg"
+        />
+        <SummaryCard 
+          title="Monthly Income" 
+          value={formatAmount(stats.monthlyIncome)} 
+          icon={TrendingUp} 
+          iconBg="bg-emerald-500/20" 
+          iconColor="text-emerald-500"
+          className="hover:scale-105 transition-all duration-300 cursor-pointer hover:shadow-lg"
+        />
+        <SummaryCard 
+          title="Monthly Expenses" 
+          value={formatAmount(stats.monthlyExpense)} 
+          icon={TrendingDown} 
+          iconBg="bg-red-500/20" 
+          iconColor="text-red-500"
+          className="hover:scale-105 transition-all duration-300 cursor-pointer hover:shadow-lg"
+        />
+        <SummaryCard 
+          title="Transactions" 
+          value={stats.count.toString()} 
+          icon={Hash} 
+          iconBg="bg-purple-500/20" 
+          iconColor="text-purple-500"
+          className="hover:scale-105 transition-all duration-300 cursor-pointer hover:shadow-lg"
+        />
       </div>
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border border-border rounded-2xl overflow-hidden">
+        <Card className="border border-border rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
           <CardHeader className="pb-4">
-            <CardTitle className="text-lg font-semibold">Income vs Expenses</CardTitle>
+            <CardTitle className="text-lg font-semibold flex items-center gap-2">
+              Income vs Expenses
+              <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></div>
+            </CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
             <ResponsiveContainer width="100%" height={320}>
               <AreaChart data={lineChartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="incomeGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
-                    <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.4}/>
+                    <stop offset="95%" stopColor="#10b981" stopOpacity={0.1}/>
                   </linearGradient>
                   <linearGradient id="expenseGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#ef4444" stopOpacity={0.3}/>
-                    <stop offset="95%" stopColor="#ef4444" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#ef4444" stopOpacity={0.4}/>
+                    <stop offset="95%" stopColor="#ef4444" stopOpacity={0.1}/>
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
                 <XAxis 
                   dataKey="name" 
-                  stroke="hsl(var(--muted-foreground))" 
+                  stroke={document.documentElement.classList.contains("dark") ? "#FFFFFF" : "#374151"}
+                  fill={document.documentElement.classList.contains("dark") ? "#FFFFFF" : "#374151"}
                   fontSize={12}
                   tickLine={false}
                 />
                 <YAxis 
-                  stroke="hsl(var(--muted-foreground))" 
+                  stroke={document.documentElement.classList.contains("dark") ? "#FFFFFF" : "#374151"}
+                  fill={document.documentElement.classList.contains("dark") ? "#FFFFFF" : "#374151"}
                   fontSize={12}
                   tickLine={false}
                   axisLine={false}
@@ -128,8 +165,12 @@ export default function DashboardPage() {
                     padding: "12px",
                     boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
                   }}
-                  labelStyle={{ fontWeight: 600, marginBottom: "4px" }}
-                  itemStyle={{ padding: "2px 0" }}
+                  cursor={true}
+                  animationDuration={300}
+                />
+                <Legend 
+                  wrapperStyle={{ paddingTop: "20px" }}
+                  iconType="circle"
                 />
                 <Area
                   type="monotone"
@@ -137,8 +178,9 @@ export default function DashboardPage() {
                   stroke="#10b981"
                   strokeWidth={3}
                   fill="url(#incomeGradient)"
-                  dot={{ r: 4, fill: "#10b981", strokeWidth: 2, stroke: "#fff" }}
-                  activeDot={{ r: 6, fill: "#10b981", strokeWidth: 2, stroke: "#fff" }}
+                  dot={{ r: 4, fill: "#10b981", strokeWidth: 2, stroke: "hsl(var(--background))", cursor: "pointer" }}
+                  activeDot={{ r: 8, fill: "#10b981", strokeWidth: 2, stroke: "hsl(var(--background))" }}
+                  animationDuration={1000}
                 />
                 <Area
                   type="monotone"
@@ -146,17 +188,21 @@ export default function DashboardPage() {
                   stroke="#ef4444"
                   strokeWidth={3}
                   fill="url(#expenseGradient)"
-                  dot={{ r: 4, fill: "#ef4444", strokeWidth: 2, stroke: "#fff" }}
-                  activeDot={{ r: 6, fill: "#ef4444", strokeWidth: 2, stroke: "#fff" }}
+                  dot={{ r: 4, fill: "#ef4444", strokeWidth: 2, stroke: "hsl(var(--background))", cursor: "pointer" }}
+                  activeDot={{ r: 8, fill: "#ef4444", strokeWidth: 2, stroke: "hsl(var(--background))" }}
+                  animationDuration={1000}
                 />
               </AreaChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
 
-        <Card className="border border-border">
+        <Card className="border border-border hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
           <CardHeader>
-            <CardTitle className="text-lg">Spending by Category</CardTitle>
+            <CardTitle className="text-lg flex items-center gap-2">
+              Spending by Category
+              <div className="h-2 w-2 rounded-full bg-purple-500 animate-pulse"></div>
+            </CardTitle>
           </CardHeader>
           <CardContent>
             {pieChartData.length === 0 ? (
@@ -174,9 +220,15 @@ export default function DashboardPage() {
                     outerRadius={100}
                     paddingAngle={4}
                     dataKey="value"
+                    animationBegin={0}
+                    animationDuration={800}
                   >
                     {pieChartData.map((_, i) => (
-                      <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
+                      <Cell 
+                        key={i} 
+                        fill={PIE_COLORS[i % PIE_COLORS.length]}
+                        className="hover:opacity-80 transition-opacity cursor-pointer"
+                      />
                     ))}
                   </Pie>
                   <Tooltip
@@ -184,9 +236,13 @@ export default function DashboardPage() {
                       backgroundColor: "hsl(var(--popover))",
                       border: "1px solid hsl(var(--border))",
                       borderRadius: "8px",
+                      color: "hsl(var(--foreground))",
                     }}
                   />
-                  <Legend />
+                  <Legend 
+                    wrapperStyle={{ paddingTop: "20px" }}
+                    iconType="circle"
+                  />
                 </PieChart>
               </ResponsiveContainer>
             )}

@@ -24,9 +24,18 @@ const Login = () => {
     setIsLoading(true);
 
     try {
-      const success = login(email, password);
+      const success = await login(email, password);
       if (success) {
-        navigate("/dashboard");
+        // Check where user came from to decide routing
+        const loginSource = sessionStorage.getItem('login_source');
+        sessionStorage.removeItem('login_source'); // Clean up
+        
+        if (loginSource === 'get_started') {
+          navigate("/dashboard");
+        } else {
+          // Came from Login button, stay on home page
+          navigate("/");
+        }
       } else {
         setError("Invalid email or password");
       }

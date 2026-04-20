@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function BudgetPage() {
   const { transactions, budgets, budgetPreferences, updateBudget, updateBudgetPreferences, scaleBudgetsToPercent } = useAppContext();
@@ -80,17 +81,20 @@ export default function BudgetPage() {
             <h2 className="text-3xl font-bold text-foreground">Budget</h2>
             <p className="text-muted-foreground">Track your spending limits &amp; savings</p>
           </div>
-          <Button
-            variant="outline"
-            onClick={() => {
-              setTempBudgetPct(budgetPreferences.budgetPercent);
-              setShowSettings(true);
-            }}
-            className="gap-2"
-          >
-            <Settings2 className="h-4 w-4" />
-            Budget Rules
-          </Button>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <Button
+              variant="outline"
+              onClick={() => {
+                setTempBudgetPct(budgetPreferences.budgetPercent);
+                setShowSettings(true);
+              }}
+              className="gap-2"
+            >
+              <Settings2 className="h-4 w-4" />
+              Budget Rules
+            </Button>
+          </div>
         </div>
 
         {/* Active Rule Badge */}

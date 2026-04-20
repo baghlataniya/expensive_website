@@ -32,9 +32,114 @@ function loadFromStorage<T>(key: string, fallback: T): T {
 }
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [transactions, setTransactions] = useState<Transaction[]>(() =>
-    loadFromStorage("ew_transactions", [])
-  );
+  const [transactions, setTransactions] = useState<Transaction[]>(() => {
+    const saved = loadFromStorage("ew_transactions", []);
+    
+    // Add sample data if no transactions exist
+    if (saved.length === 0) {
+      const sampleTransactions: Transaction[] = [
+        {
+          id: "1",
+          description: "Monthly Salary",
+          amount: 75000,
+          type: "income",
+          category: "Salary",
+          date: new Date().toISOString(),
+        },
+        {
+          id: "2", 
+          description: "Grocery Shopping",
+          amount: 8500,
+          type: "expense",
+          category: "Food",
+          date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+        },
+        {
+          id: "3",
+          description: "Electric Bill",
+          amount: 3500,
+          type: "expense", 
+          category: "Bills",
+          date: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+        },
+        {
+          id: "4",
+          description: "Internet & WiFi",
+          amount: 2500,
+          type: "expense",
+          category: "Bills",
+          date: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
+        },
+        {
+          id: "5",
+          description: "Freelance Project",
+          amount: 25000,
+          type: "income",
+          category: "Freelance",
+          date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+        },
+        {
+          id: "6",
+          description: "Movie & Entertainment",
+          amount: 3200,
+          type: "expense",
+          category: "Entertainment",
+          date: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+        },
+        {
+          id: "7",
+          description: "Shopping Mall",
+          amount: 6800,
+          type: "expense",
+          category: "Shopping",
+          date: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString(),
+        },
+        {
+          id: "8",
+          description: "Health Insurance",
+          amount: 4500,
+          type: "expense",
+          category: "Health",
+          date: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString(),
+        },
+        {
+          id: "9",
+          description: "Transportation",
+          amount: 2800,
+          type: "expense",
+          category: "Transport",
+          date: new Date(Date.now() - 18 * 24 * 60 * 60 * 1000).toISOString(),
+        },
+        {
+          id: "10",
+          description: "Online Course",
+          amount: 3200,
+          type: "expense",
+          category: "Education",
+          date: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString(),
+        },
+        {
+          id: "11",
+          description: "Stock Dividend",
+          amount: 8500,
+          type: "income",
+          category: "Investment",
+          date: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000).toISOString(),
+        },
+        {
+          id: "12",
+          description: "Restaurant Dining",
+          amount: 4200,
+          type: "expense",
+          category: "Food",
+          date: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(),
+        },
+      ];
+      return sampleTransactions;
+    }
+    
+    return saved;
+  });
   const [currency, setCurrencyState] = useState<string>(() =>
     loadFromStorage("ew_currency", "INR")
   );

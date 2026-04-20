@@ -39,7 +39,7 @@ export function AppSidebar() {
     <div className="flex flex-col h-full py-6 px-4">
       {/* Brand */}
       <div className="mb-8 px-2">
-        <h1 className="text-2xl font-bold text-white tracking-tight">
+        <h1 className="text-2xl font-bold text-white dark:text-[#E2E8F0] tracking-tight">
           ExpenseWise
         </h1>
       </div>
@@ -47,7 +47,7 @@ export function AppSidebar() {
       {/* Add Transaction Button */}
       <Button
         onClick={() => { setAddModalOpen(true); setMobileOpen(false); }}
-        className="mb-6 bg-white/20 hover:bg-white/30 text-white border-0 backdrop-blur-sm"
+        className="mb-6 bg-white/20 hover:bg-white/12 dark:bg-white/10 dark:hover:bg-white/8 text-white dark:text-[#E2E8F0] border-0 backdrop-blur-sm"
       >
         <Plus className="mr-2 h-4 w-4" />
         Add Transaction
@@ -65,8 +65,8 @@ export function AppSidebar() {
               cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                 isActive
-                  ? "bg-white/25 text-white shadow-sm"
-                  : "text-white/75 hover:bg-white/15 hover:text-white"
+                  ? "bg-white/20 dark:bg-white/10 text-white dark:text-[#E2E8F0] shadow-sm font-semibold hover:bg-transparent"
+                  : "text-white dark:text-[#E2E8F0] hover:bg-white/12 dark:hover:bg-white/8"
               )
             }
           >
@@ -79,7 +79,7 @@ export function AppSidebar() {
       {/* Log Out */}
       <button
         onClick={handleLogout}
-        className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/75 hover:bg-white/15 hover:text-white transition-colors mt-4"
+        className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white dark:text-[#E2E8F0] hover:bg-white/12 dark:hover:bg-white/8 transition-colors mt-4"
       >
         <LogOut className="h-5 w-5" />
         Log Out
@@ -92,7 +92,7 @@ export function AppSidebar() {
       {/* Mobile toggle */}
       <button
         onClick={() => setMobileOpen(!mobileOpen)}
-        className="fixed top-4 left-4 z-50 rounded-lg bg-gradient-to-b from-blue-600 to-teal-500 p-2 text-white shadow-lg md:hidden"
+        className="fixed top-4 left-4 z-50 rounded-lg bg-gradient-to-b from-[#7C3AED] via-[#3B82F6] to-[#06B6D4] dark:from-[#1E1B4B] dark:via-[#0F172A] dark:to-[#020617] p-2 text-white dark:text-[#E2E8F0] shadow-lg md:hidden"
       >
         {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
@@ -108,7 +108,7 @@ export function AppSidebar() {
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-blue-600 to-teal-500 transition-transform duration-300 md:relative md:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-[#7C3AED] via-[#3B82F6] to-[#06B6D4] dark:from-[#1E1B4B] dark:via-[#0F172A] dark:to-[#020617] transition-transform duration-300 md:relative md:translate-x-0",
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >

@@ -6,11 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, Eye, EyeOff, Mail, Lock, User } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Mail, Lock, User, Phone } from "lucide-react";
 
 const SignUp = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -18,7 +19,7 @@ const SignUp = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   
-  const { login } = useAuth();
+  const { signup } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -30,20 +31,37 @@ const SignUp = () => {
       // Basic validation
       if (password !== confirmPassword) {
         setError("Passwords do not match");
+        setIsLoading(false);
         return;
       }
 
       if (password.length < 6) {
         setError("Password must be at least 6 characters");
+        setIsLoading(false);
         return;
       }
 
-      // Simple sign up logic - in a real app, this would be an API call
-      const success = login(email, password);
+      if (!phone.match(/^[+]?[\d\s()-]+$/)) {
+        setError("Please enter a valid phone number");
+        setIsLoading(false);
+        return;
+      }
+
+      // Use the new signup function
+      const success = await signup(name, email, phone, password);
       if (success) {
-        navigate("/dashboard");
+        // Check where user came from to decide routing
+        const loginSource = sessionStorage.getItem('login_source');
+        sessionStorage.removeItem('login_source'); // Clean up
+        
+        if (loginSource === 'get_started') {
+          navigate("/dashboard");
+        } else {
+          // Came from Login button, stay on home page
+          navigate("/");
+        }
       } else {
-        setError("Sign up failed. Please try again.");
+        setError("An account with this email already exists");
       }
     } catch (err) {
       setError("Sign up failed. Please try again.");
@@ -115,6 +133,22 @@ const SignUp = () => {
                       placeholder="Enter your email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
+                      className="pl-10"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Phone Number</Label>
+                  <div className="relative">
+                    <Phone className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      id="phone"
+                      type="tel"
+                      placeholder="Enter your phone number"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
                       className="pl-10"
                       required
                     />

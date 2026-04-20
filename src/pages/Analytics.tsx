@@ -10,6 +10,7 @@ import { useCurrency } from "@/hooks/useCurrency";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SummaryCard } from "@/components/SummaryCard";
 import { TrendingUp, TrendingDown, BarChart3 } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const PIE_COLORS = ["#3b82f6", "#14b8a6", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#06b6d4", "#84cc16"];
 
@@ -53,9 +54,12 @@ export default function AnalyticsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-3xl font-bold text-foreground">Analytics</h2>
-        <p className="text-muted-foreground">Detailed financial insights</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-3xl font-bold text-foreground">Analytics</h2>
+          <p className="text-muted-foreground">Detailed financial insights</p>
+        </div>
+        <ThemeToggle />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

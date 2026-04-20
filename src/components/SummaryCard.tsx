@@ -8,6 +8,7 @@ interface Props {
   icon: LucideIcon;
   iconColor?: string;
   iconBg?: string;
+  className?: string;
 }
 
 export function SummaryCard({
@@ -29,7 +30,7 @@ export function SummaryCard({
           <Icon className={cn("h-6 w-6", iconColor)} />
         </div>
         <div className="min-w-0">
-          <p className="text-sm text-muted-foreground truncate">{title}</p>
+          <p className="text-sm text-foreground/80 truncate">{title}</p>
           <p className="text-2xl font-bold text-foreground truncate">{value}</p>
         </div>
       </CardContent>

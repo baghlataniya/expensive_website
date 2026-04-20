@@ -1,7 +1,8 @@
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X, Sparkles, User } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, NavLink } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
@@ -9,6 +10,18 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const navigate = useNavigate();
   const { scrollY } = useScroll();
+  const { isAuthenticated } = useAuth();
+
+  // Store login source in sessionStorage for routing after login
+  const handleGetStartedClick = () => {
+    sessionStorage.setItem('login_source', 'get_started');
+    navigate("/login");
+  };
+
+  const handleLoginClick = () => {
+    sessionStorage.setItem('login_source', 'login_button');
+    navigate("/login");
+  };
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 50);
@@ -72,20 +85,33 @@ const Navbar = () => {
           {/* Desktop Buttons */}
           <div className="hidden md:flex items-center gap-3">
             <ThemeToggle />
-            <motion.button
-              className="px-5 py-2.5 font-medium text-foreground hover:text-primary transition-colors"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => navigate("/login")}
-            >
-              Login
-            </motion.button>
+            
+            {isAuthenticated ? (
+              <motion.div
+                className="gradient-btn px-6 py-2.5 rounded-xl text-white font-semibold shadow-lg glow-primary cursor-pointer flex items-center gap-2"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => navigate("/profile")}
+              >
+                <User className="w-4 h-4" />
+                <span className="relative z-10">Profile</span>
+              </motion.div>
+            ) : (
+              <motion.button
+                className="px-5 py-2.5 font-medium text-foreground hover:text-primary transition-colors"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={handleLoginClick}
+              >
+                Login
+              </motion.button>
+            )}
 
             <motion.div
               className="gradient-btn px-6 py-2.5 rounded-xl text-white font-semibold shadow-lg glow-primary cursor-pointer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => navigate("/login")}
+              onClick={handleGetStartedClick}
             >
               <span className="relative z-10">Get Started</span>
             </motion.div>
@@ -126,20 +152,33 @@ const Navbar = () => {
               </motion.a>
             ))}
             <div className="flex flex-col gap-2 pt-4">
-              <button 
-                className="w-full py-3 font-medium text-foreground glass-card"
-                onClick={() => {
-                  navigate("/login");
-                  setIsOpen(false);
-                }}
-              >
-                Login
-              </button>
+              {isAuthenticated ? (
+                <div 
+                  className="w-full py-3 font-semibold text-white gradient-btn rounded-xl text-center cursor-pointer flex items-center justify-center gap-2"
+                  onClick={() => {
+                    navigate("/profile");
+                    setIsOpen(false);
+                  }}
+                >
+                  <User className="w-4 h-4" />
+                  Profile
+                </div>
+              ) : (
+                <button 
+                  className="w-full py-3 font-medium text-foreground glass-card"
+                  onClick={() => {
+                    handleLoginClick();
+                    setIsOpen(false);
+                  }}
+                >
+                  Login
+                </button>
+              )}
 
               <div 
                 className="w-full py-3 font-semibold text-white gradient-btn rounded-xl text-center cursor-pointer"
                 onClick={() => {
-                  navigate("/login");
+                  handleGetStartedClick();
                   setIsOpen(false);
                 }}
               >
